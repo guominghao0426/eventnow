@@ -1,0 +1,62 @@
+<style>
+    body {
+        font-family: Arial;
+        margin: 40px;
+    }
+
+    textarea {
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    button {
+        background-color: royalblue;
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: darkblue;
+    }
+
+    .answer-box {
+        background-color: #f4f4f4;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+</style>
+
+
+
+<h1>AI Session Recommendation</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Tell us your interest:</p>
+    <textarea name="user_input" rows="4" cols="60" 
+    placeholder="Example: I am interested in project planning and teamwork">{{ user_input }}</textarea>
+
+    <br><br>
+
+    <button type="submit">Get AI Recommendation</button>
+</form>
+
+
+{% if answer %}
+<div class="answer-box">
+
+    <p><b>Powered by OpenAI API</b></p>
+
+    <h2>AI Recommendation</h2>
+    <p>{{ answer }}</p>
+</div>
+{% endif %}
+
+
+<br>
+<a href="/">Back to Home</a>

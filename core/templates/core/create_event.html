@@ -1,0 +1,45 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background-color: #f7f9fc;
+    }
+
+    h1 {
+        color: #1f3a5f;
+    }
+
+    form {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        width: 500px;
+    }
+
+    button {
+        background: #2563eb;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+</style>
+
+
+<h1>Create Event</h1>
+<a href="/">← Back to Home</a>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Save Event
+    </button>
+</form>

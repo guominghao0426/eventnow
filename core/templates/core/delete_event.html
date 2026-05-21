@@ -1,0 +1,12 @@
+<h1>Delete Event</h1>
+
+<p>Are you sure you want to delete this event?</p>
+
+<p>{{ event.title }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>
+
+<a href="/">Cancel</a>

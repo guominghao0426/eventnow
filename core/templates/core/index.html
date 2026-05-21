@@ -1,0 +1,153 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background-color: #f7f9fc;
+    }
+
+    h1 {
+        color: #1f3a5f;
+    }
+
+    h2 {
+        color: #2c5282;
+        margin-top: 30px;
+    }
+
+    a {
+        margin-right: 10px;
+    }
+
+    a:hover {
+        color: #1d4ed8;
+    }
+
+    ul {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 700px;
+    }
+
+    li {
+        margin-bottom: 12px;
+    }
+
+    .top-links a {
+    background: #2563eb;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-right: 10px;
+    }
+
+    .top-links a:hover {
+        background: #1d4ed8;
+    }
+
+    .edit-btn {
+        background: #16a34a;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-left: 8px;
+    }
+
+    .delete-btn {
+        background: #dc2626;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-left: 8px;
+    }
+
+    .logout-btn {
+        background: #64748b;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
+</style>
+
+
+<h1>EventNow Home Page</h1>
+
+<div class="top-links">
+    <a href="/create/">Create New Event</a>
+    <a href="/session/create/">Create New Session</a>
+    <a href="/registration/create/">Create New Registration</a>
+    <a href="/ai-test/">AI Assistant</a>
+    
+    <form method="post" action="/logout/" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+
+</div>
+
+
+<h2>Events</h2>
+
+<ul>
+    {% for event in events %}
+        <li>
+            <strong>{{ event.title }}</strong> -
+            {{ event.location }} -
+            {{ event.date }}
+
+            <a class="edit-btn" href="/edit/{{ event.id }}/">Edit</a>
+            <a class="delete-btn" href="/delete/{{ event.id }}/">Delete</a>
+        </li>
+    {% empty %}
+        <li>No events yet.</li>
+    {% endfor %}
+</ul>
+
+<h2>Sessions</h2>
+
+<ul>
+    {% for session in sessions %}
+        <li>
+            <strong>{{ session.title }}</strong>
+            -
+            {{ session.speaker }}
+            -
+            {{ session.start_time }}
+
+            <br>
+            Capacity: {{ session.capacity }} |
+            Registered: {{ session.registered_count }} |
+            Remaining seats: {{ session.remaining_seats }}
+            <br><br>
+
+            <a class="edit-btn" href="/session/edit/{{ session.id }}/">Edit</a>
+            <a class="delete-btn" href="/session/delete/{{ session.id }}/">Delete</a>
+        </li>
+    {% empty %}
+        <li>No sessions yet.</li>
+    {% endfor %}
+</ul>
+
+<h2>Registrations</h2>
+
+<ul>
+    {% for registration in registrations %}
+        <li>
+            {{ registration.user.username }}
+            -
+            {{ registration.session.title }}
+            
+            <a class="edit-btn" href="/registration/edit/{{ registration.id }}/">Edit</a>
+            <a class="delete-btn" href="/registration/delete/{{ registration.id }}/">Delete</a>
+        </li>
+    {% empty %}
+        <li>No registrations yet.</li>
+    {% endfor %}
+</ul>

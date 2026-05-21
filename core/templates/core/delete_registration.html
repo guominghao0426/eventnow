@@ -1,0 +1,16 @@
+<h1>Delete Registration</h1>
+
+<p>
+    Are you sure you want to delete this registration?
+</p>
+
+<p>
+    {{ registration.user }} - {{ registration.session }}
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>
+
+<a href="/">Back</a>
